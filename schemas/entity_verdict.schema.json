@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Verifiable entity audit verdict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id", "input_type", "decision", "decision_grade", "entity_role", "company_status",
+    "resolved_legal_entity", "legal_entity_status", "company_number_crn", "trading_brands",
+    "official_domains", "operating_jurisdictions", "nominee_or_agent_shells", "related_group_entities",
+    "headcount_assessment", "anti_merge_flags", "need_hop2", "hop2_queries", "evidence_grade",
+    "reasoning_summary", "evidence_citations", "injection_suspected", "registry_snapshot"
+  ],
+  "properties": {
+    "task_id": {"type": "string", "minLength": 1},
+    "input_type": {"type": "string", "enum": ["company_name", "reverse_fragment"]},
+    "decision": {"type": "string", "enum": ["KEEP", "RESERVE_LARGE", "DROP", "PENDING_REVIEW"]},
+    "decision_grade": {"type": "string", "enum": ["TARGET_SME_KEEP", "LARGE_ENTERPRISE_RESERVE", "INTERMEDIARY_DROP", "DISSOLVED_SHELL_DROP", "NON_TARGET_DROP", "UNCERTAIN_PENDING_REVIEW"]},
+    "entity_role": {"type": "string", "enum": ["b2b_product_company", "formation_or_agency_intermediary", "dissolved_or_struck_off_shell", "non_target_local_service", "unknown"]},
+    "company_status": {"type": "string", "enum": ["ACTIVE", "DISSOLVED", "LIQUIDATION", "UNKNOWN"]},
+    "resolved_legal_entity": {"type": ["string", "null"]},
+    "legal_entity_status": {"type": "string", "enum": ["VERIFIED", "CANDIDATE", "UNKNOWN"]},
+    "company_number_crn": {"type": ["string", "null"], "pattern": "^([0-9]{8}|[A-Z]{2}[0-9]{6}|EU-[A-Z]{2}-[0-9]{6,10})$"},
+    "trading_brands": {"type": "array", "maxItems": 6, "items": {"type": "object", "additionalProperties": false, "required": ["name", "evidence_level", "source_snippet"], "properties": {"name": {"type": "string"}, "evidence_level": {"type": "string", "enum": ["VERIFIED", "CANDIDATE", "UNKNOWN"]}, "source_snippet": {"type": "string", "maxLength": 180}}}},
+    "official_domains": {"type": "array", "maxItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["domain", "evidence_level", "source_snippet"], "properties": {"domain": {"type": "string", "minLength": 3}, "evidence_level": {"type": "string", "enum": ["VERIFIED", "CANDIDATE", "UNKNOWN"]}, "source_snippet": {"type": "string", "maxLength": 180}}}},
+    "operating_jurisdictions": {"type": "array", "maxItems": 6, "items": {"type": "string"}},
+    "nominee_or_agent_shells": {"type": "array", "maxItems": 5, "items": {"type": "object", "additionalProperties": false, "required": ["name", "jurisdiction", "role", "is_shared_agent_shell"], "properties": {"name": {"type": "string"}, "jurisdiction": {"type": "string"}, "role": {"type": "string"}, "is_shared_agent_shell": {"type": "boolean"}}}},
+    "related_group_entities": {"type": "array", "maxItems": 6, "items": {"type": "object", "additionalProperties": false, "required": ["name", "company_number_crn", "relation", "verified"], "properties": {"name": {"type": "string"}, "company_number_crn": {"type": ["string", "null"]}, "relation": {"type": "string"}, "verified": {"type": "boolean"}}}},
+    "headcount_assessment": {"type": "object", "additionalProperties": false, "required": ["estimated_tier", "reported_signals", "statutory_underestimate_flag", "exceeds_300_limit"], "properties": {"estimated_tier": {"type": "string", "enum": ["5-300", ">300", "<5", "UNKNOWN"]}, "reported_signals": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 120}}, "statutory_underestimate_flag": {"type": "boolean"}, "exceeds_300_limit": {"type": "boolean"}}},
+    "anti_merge_flags": {"type": "object", "additionalProperties": false, "required": ["is_virtual_office_cluster", "shared_formation_agent_detected", "distinct_from_similar_names", "merge_cluster_key"], "properties": {"is_virtual_office_cluster": {"type": "boolean"}, "shared_formation_agent_detected": {"type": "array", "maxItems": 5, "items": {"type": "string"}}, "distinct_from_similar_names": {"type": "array", "maxItems": 5, "items": {"type": "string"}}, "merge_cluster_key": {"type": ["string", "null"]}}},
+    "need_hop2": {"type": "boolean"},
+    "hop2_queries": {"type": "array", "maxItems": 2, "items": {"type": "object", "additionalProperties": false, "required": ["tool", "query", "reason"], "properties": {"tool": {"type": "string", "enum": ["web_search", "registry_lookup"]}, "query": {"type": "string"}, "reason": {"type": "string"}}}},
+    "evidence_grade": {"type": "string", "enum": ["A", "B", "C", "D"]},
+    "reasoning_summary": {"type": "string", "maxLength": 500},
+    "evidence_citations": {"type": "array", "maxItems": 8, "items": {"type": "object", "additionalProperties": false, "required": ["claim", "source_url"], "properties": {"claim": {"type": "string", "maxLength": 140}, "source_url": {"type": "string"}}}},
+    "injection_suspected": {"type": "boolean"},
+    "registry_snapshot": {"type": "object", "additionalProperties": false, "required": ["registered_office_address", "sic_codes", "incorporation_date", "accounts_category", "source_type"], "properties": {"registered_office_address": {"type": ["string", "null"]}, "sic_codes": {"type": "array", "items": {"type": "string"}}, "incorporation_date": {"type": ["string", "null"]}, "accounts_category": {"type": ["string", "null"]}, "source_type": {"type": "string", "enum": ["COMPANIES_HOUSE_MOCK", "SEARCH_VERIFIED", "NONE"]}}}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "contract_version": "1.0",
+  "stages": [
+    {
+      "id": "C1_RawEntityLead",
+      "purpose": "A source observation or user-supplied organisation fragment.",
+      "required_fields": ["task_id", "input_type", "raw_text", "source"]
+    },
+    {
+      "id": "C2_ScheduledTicket",
+      "purpose": "A prioritised work item admitted by the daily quota controller.",
+      "required_fields": ["ticket_id", "task_id", "priority_tier", "status", "created_at"]
+    },
+    {
+      "id": "C3_TriageVerdict",
+      "purpose": "A conservative early filter that sends uncertain cases to deep audit.",
+      "schema": "triage_verdict.schema.json"
+    },
+    {
+      "id": "C4_EvidenceBundle",
+      "purpose": "The redacted, observed evidence collected from deterministic tools.",
+      "required_fields": ["task_id", "observations", "retrieved_at"]
+    },
+    {
+      "id": "C5_EntityAuditVerdict",
+      "purpose": "A closed, auditable entity resolution decision.",
+      "schema": "entity_verdict.schema.json"
+    },
+    {
+      "id": "C6_IdempotentCrmProfile",
+      "purpose": "A refreshable CRM projection that preserves human-owned fields.",
+      "protected_human_owned_columns": ["ae_status", "contact_priority", "next_follow_up_date", "ae_notes"]
+    }
+  ]
+}

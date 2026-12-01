@@ -1,0 +1,15 @@
+{
+  "priority_scores": {
+    "P0": 100,
+    "P0_BATCH": 92,
+    "P1": 85,
+    "P2": 70,
+    "P3": 50
+  },
+  "daily_deep_limit": 80,
+  "batch_buffer_limit": 110,
+  "signal_staleness_days": 60,
+  "conservative_triage_threshold": "HIGH",
+  "quota_timezone": "UTC",
+  "p0_bypasses_quota": true
+}

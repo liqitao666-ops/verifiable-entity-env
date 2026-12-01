@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Conservative triage verdict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "suspected_role", "confidence", "reason"],
+  "properties": {
+    "decision": {"type": "string", "enum": ["PASS_TO_DEEP_AUDIT", "DROP_NON_TARGET"]},
+    "suspected_role": {"type": "string"},
+    "confidence": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"]},
+    "reason": {"type": "string", "maxLength": 240}
+  }
+}
