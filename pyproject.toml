@@ -1,0 +1,34 @@
+[project]
+name = "verifiable-entity-env"
+version = "0.1.0"
+description = "A standard-library RLVR benchmark for UK and European B2B entity resolution"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Independent contributors" }]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+verifiable-entity-eval = "verifiable_entity_env.run_eval:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["verifiable_entity_env"]
+
+[tool.setuptools.data-files]
+"share/verifiable_entity_env/configs" = ["configs/workflow_policy.json", "configs/training/*.yaml"]
+"share/verifiable_entity_env/guardrails" = ["guardrails/*.json"]
+"share/verifiable_entity_env/schemas" = ["schemas/*.json"]
+"share/verifiable_entity_env/data" = ["data/*.json", "data/*.jsonl"]

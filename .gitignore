@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.coverage
+.pytest_cache/
+build/
+dist/
+eval_trajectories.jsonl
+rollout_trajectories.jsonl

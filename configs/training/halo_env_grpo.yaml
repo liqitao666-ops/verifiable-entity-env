@@ -1,0 +1,25 @@
+# Halo Async Environmental GRPO fields. Register the environment_type in the
+# Halo host process using an EnvironmentBase adapter around this package.
+model_name_or_path: Qwen/Qwen3-0.6B
+dataset: data/rlvr_prompts.jsonl
+prompt_field: prompt
+answer_field: answer
+context_fields:
+  - task_id
+  - metadata
+environment_type: verifiable_entity_env
+rewards:
+  - source: environment
+max_turns: 6
+environment_kwargs:
+  benchmark_path: data/uk_eu_benchmark_16.json
+  compliance_policies_path: guardrails/compliance_policies.json
+  max_steps: 6
+  max_hop2_queries: 2
+output_dir: output/halo-env-grpo
+num_generations: 5
+learning_rate: 1.0e-6
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+beta: 0.04
+seed: 17

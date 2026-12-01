@@ -1,0 +1,25 @@
+# GRPOConfig values plus dataset and environment_factory paths for a TRL launcher.
+framework: trl
+model: Qwen/Qwen3-0.6B
+dataset: data/rlvr_prompts.jsonl
+dataset_format: json
+prompt_field: prompt
+answer_field: answer
+environment_factory: verifiable_entity_env.trl_environment:TrlVerifiableEntityEnvironment
+environment_kwargs:
+  benchmark_path: data/uk_eu_benchmark_16.json
+  compliance_policies_path: guardrails/compliance_policies.json
+  max_steps: 6
+  max_hop2_queries: 2
+verifier: verifiable_entity_env.verifier:score_episode
+schema: schemas/entity_verdict.schema.json
+output_dir: output/trl-grpo
+num_generations: 5
+max_tool_calling_iterations: 5
+max_completion_length: 1024
+learning_rate: 1.0e-6
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+scale_rewards: group
+beta: 0.04
+seed: 17
